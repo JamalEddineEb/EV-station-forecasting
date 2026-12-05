@@ -1,9 +1,14 @@
-import argparse, os
+import argparse, os, sys
 import joblib
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
+
+# Make `src/` importable when this file is run as a script (python src/models/...).
+SRC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
 
 from models import profiling
 from models.profiling import profile

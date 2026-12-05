@@ -3,7 +3,7 @@
 Each model runs in its own subprocess, so peak-RSS numbers are not contaminated by
 earlier models. Reuses fit/DLinear/GRUForecast, make_features and the baselines.
 
-    python -m src.benchmark_models --data outputs/caltech_occupancy_data.npz
+    python src/benchmark_models.py --data outputs/caltech_occupancy_data.npz --outdir outputs/benchmark_caltech
 """
 import os
 

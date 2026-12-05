@@ -718,6 +718,11 @@ def plot_cross_hub_failure_figure() -> None:
 
 def generate_site_diagnostics(site_name: str = "Caltech") -> None:
     """Generates all 4 diagnostic plots for a station hub and copies to default output root."""
+    # The random-noise and PGD attacks draw from torch's RNG (random start), so seed it per site.
+    # The submitted Milestone 3 tables came from an unseeded run: those rows can differ by about +-0.03 MAE.
+    torch.manual_seed(42)
+    np.random.seed(42)
+
     config = get_station_config(site_name)
     print(f"\n" + "=" * 80)
     print(f"GENERATING DIAGNOSTICS FOR {site_name.upper()} (Capacity: {config.capacity})")

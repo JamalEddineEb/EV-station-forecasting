@@ -47,6 +47,11 @@ CONFIGS = {
 
 
 def run_adversarial_benchmark(site_name, cfg, n_samples=300):
+    # The random-noise and PGD attacks draw from torch's RNG (random start), so seed it per site.
+    # The submitted Milestone 3 tables came from an unseeded run: those rows can differ by about +-0.03 MAE.
+    torch.manual_seed(42)
+    np.random.seed(42)
+
     print("\n" + "=" * 85)
     print(f"ADVERSARIAL EVALUATION FOR SITE: {site_name}")
     print("=" * 85)

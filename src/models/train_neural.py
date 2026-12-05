@@ -1,8 +1,13 @@
-import argparse, os
+import argparse, os, sys
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
+
+# Make `src/` importable when this file is run as a script (python src/models/...).
+SRC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
 
 from models import profiling
 from models.profiling import profile

@@ -242,6 +242,11 @@ def run_benchmark_for_site(
         site_name: Charging station display name ('Caltech' or 'JPL').
         save_default: If True, also save non-suffixed default CSVs.
     """
+    # The random-noise and PGD attacks draw from torch's RNG (random start), so seed it per site.
+    # The submitted Milestone 3 tables came from an unseeded run: those rows can differ by about +-0.03 MAE.
+    torch.manual_seed(42)
+    np.random.seed(42)
+
     print("\n" + "=" * 95)
     print(f" RUNNING MILESTONE 3 ROBUSTNESS BENCHMARK FOR {site_name.upper()} HUB")
     print("=" * 95)
