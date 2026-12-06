@@ -2,6 +2,19 @@
 
 `data_audit.ipynb` cleans Caltech and JPL charging-session data, creates occupancy plots and features, and prepares training, validation, and test datasets.
 
+## One notebook per milestone
+
+Each milestone has a notebook that answers the handout questions in order and contains the project code for that
+milestone (copied unchanged from the working notebooks listed below, with their saved outputs). Run them from the
+repository root, in order.
+
+| Notebook | Milestone | Code from |
+|---|---|---|
+| `milestone_1_data_selection.ipynb` | 1 · Problem, data selection, data audit, feature engineering | `data_audit.ipynb` |
+| `milestone_2_model_selection.ipynb` | 2 · Model selection, training, efficiency, deployment design | `final_demo.ipynb` (model parts) + saved results of `src/models/`, `src/benchmark_models.py` |
+| `milestone_3_robustness_monitoring.ipynb` | 3 · Failures, stress tests, robustness/adversarial, monitoring, adaptation | `dlinear_stresstest.ipynb`, `final_demo.ipynb` (robustness), `monitoring_data_quality.ipynb`, `monitoring_model_quality.ipynb` + saved results of the `src/` robustness and drift scripts |
+| `milestone_4_continual_learning_hitl.ipynb` | 4 · Continual learning, human in the loop, active learning, full-system summary | `continual_learning_hitl2.ipynb`, `hitl_active_learning.ipynb` |
+
 ## Dependencies
 
 Use Python 3.11. Install the required packages:
